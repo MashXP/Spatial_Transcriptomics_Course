@@ -1,0 +1,565 @@
+---
+title: "Lecture 16 — Reading a Paper Like a Biologist"
+subtitle: "You can run the pipeline. Today you learn to read the claim."
+author: "Lecturer: Dinh Chan Phong"
+date: "December 2026"
+format:
+  revealjs:
+    embed-resources: false
+    theme: night
+    css: [slides.css]
+    transition: slide
+    slide-number: true
+    chalkboard: false
+    code-line-numbers: true
+    highlight-style: github-dark
+    preview-links: auto
+    footer: "Fighting Cancer with Transcriptomics · Lecture 16 · Reading a Paper Like a Biologist"
+engine: markdown
+execute:
+  echo: true
+  eval: false
+sections:
+  - A Patient, a Drug, and a Tumour that Stops Answering
+  - Building the System, and Setting the Question
+  - Song et al. 2019: the Mechanism Hunt
+  - Course vs Real Research, and the Report
+filters:
+  - ../agenda.lua
+include-after-body: _no_stretch.html
+---
+
+## 1. A Patient, a Drug, and a Tumour that Stops Answering
+
+::: {.agenda data-section="1"}
+:::
+
+---
+
+### 🫁 Lung cancer is not one disease
+
+![](_assets/luad_share.png){fig-align="center" width="68.9%"}
+
+Adenocarcinoma is the biggest slice — the one this course follows.
+
+---
+
+### 🕐 Most lung adenocarcinoma is found late
+
+![](_assets/luad_stage.png){fig-align="center" width="66%"}
+
+51% arrive at the distant stage. 10.5% are alive after 5 years.
+
+---
+
+### 🧬 LUAD is driven by mutations in specific genes
+
+![](_assets/luad_drivers.png){fig-align="center" width="66%"}
+
+TP53, KRAS, EGFR. The story today is about one of them.
+
+---
+
+### 🌏 In East Asian patients, EGFR is the big one
+
+![](_assets/egfr_geography.png){fig-align="center" width="66%"}
+
+~40–50% of LUAD tumours here carry an EGFR mutation. ~12% in the West.
+
+---
+
+### 🔛 EGFR is a growth switch {.compact}
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+![](_assets/egfr_switch.png){fig-align="center" width="100%"}
+
+:::
+
+::: {.column width="55%"}
+
+- Ligand binds → the receptor dimerises → phosphorylates → the cascades tell the nucleus: **grow**.
+- In a mutant tumour, the switch fires **with no ligand**.
+
+::: {.small}
+Illustration: ellepigrafica / Shutterstock.com, via Research Outreach, DOI 10.32907/RO-114-5053
+:::
+
+:::
+
+::::
+
+---
+
+### 👀 You want to know more about it.
+
+- You can run DESeq2, draw the volcano, run GSEA. The output is a table of genes.
+- A table of genes is not an answer. A paper is what turns a table into a claim.
+
+---
+
+### 🫁 The patient: a tumour with a stuck switch
+
+- Lung adenocarcinoma. The tumour carries an **EGFR** mutation.
+- The cancer cell keeps EGFR switched **on** in order to grow. **What do you do?**
+
+---
+
+### 💊 The drug works
+
+- Gefitinib shuts the switch off. Tumours shrink — response rate 70–80%.
+- The benefit lasts **8–16 months**. Then the tumour comes back.
+
+---
+
+### 🚧 The tumour stops answering
+
+- Most relapses carry **T790M** — one amino acid changed in EGFR's drug-binding pocket, so gefitinib can no longer bind.
+
+![](_assets/wei_fig1a.png){fig-align="center" width="95%"}
+
+---
+
+### ❓ What nobody knows
+
+- The transcriptome of the resistant cell is not characterised.
+- It is not known whether drugs already on the shelf can be turned against it.
+
+---
+
+### 🧪 The move: make resistance in a dish
+
+- Take a sensitive line. Feed it the drug for a year. Keep the survivors.
+- **PC9 → PC9GR.** The resistant cells are *earned*, not bought.
+
+---
+
+## 2. Building the System, and Setting the Question
+
+::: {.agenda data-section="2"}
+:::
+
+---
+
+### 🧫 The cells
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![](_assets/design_pc9gr.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="55%"}
+- **PC9** — lung adenocarcinoma, exon 19 deletion in *EGFR*, inherently TKI-sensitive.
+- Wei et al. authenticated both lines by STR — nine markers. Reagents get checked.
+:::
+
+::::
+
+---
+
+### ❓ Is it really resistant?
+
+- Before any sequencing, the researchers have to prove the resistant line is resistant.
+
+On an IC50 plot, what would resistance look like?
+
+---
+
+![](_assets/song_fig1a.png){fig-align="center"}
+
+---
+
+### 📈 The reveal
+
+- **PC9GR** — 5.311 ± 0.455 µM
+- **PC9** — 0.020 ± 0.003 µM
+- **265-fold**
+
+---
+
+## 3. Song et al. 2019: the Mechanism Hunt
+
+::: {.agenda data-section="3"}
+:::
+
+---
+
+### 🧩 The design, 2×2
+
+:::: {.columns}
+
+::: {.column width="60%"}
+![](_assets/gse129221_design.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="40%"}
+- **A** = PC9
+- **B** = PC9 + 8 µM apatinib, 48 h
+- **C** = PC9GR
+- **D** = PC9GR + apatinib
+
+Three replicates each
+:::
+
+::::
+
+---
+
+### 🎯 B vs A — what does the drug do to sensitive cells?
+
+![](_assets/b_vs_a.png){fig-align="center" width="60%"}
+
+---
+
+### 🎯 D vs C — what does the drug do to resistant cells?
+
+![](_assets/d_vs_c.png){fig-align="center" width="60%"}
+
+---
+
+### 🎯 C vs A — what is resistance, before any drug touched them?
+
+![](_assets/a_vs_c.png){fig-align="center" width="45%"}
+
+---
+
+### 📏 The confidence thresholds
+
+- DESeq2
+- log2 fold change > 1
+- q < 0.05
+- Enrichment kept at FDR < 0.05
+
+---
+
+### 🩸 Apatinib is the blood-vessel switch
+
+- Apatinib inhibits **VEGFR2** — the receptor that **builds blood vessels**.
+- A cancer cell in vitro has **NO** blood vessels. 
+
+What should happen when you inhibit a blood-vessel receptor in a dish?
+
+---
+
+![](_assets/song_fig1c.png){fig-align="center" width="100%"}
+
+---
+
+### 😮 The surprise, as the authors tell it
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![](_assets/song_fig1c.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="55%"}
+- Apatinib IC50: 
+  - **PC9GR 5.92 ± 0.11 µM**
+  - PC9 25.99, 
+  - A549 27.72
+  - H460 27.44.
+ 
+- The blood-vessel drug kills the resistant line best.
+:::
+
+::::
+
+---
+
+### 🤔 Reading the surprise
+
+- A VEGFR2 inhibitor is doing something inside a cell that has no vessels. So this is not the textbook mechanism.
+
+The question that follows: **how is the cell dying — or is it dying at all?**
+
+---
+
+### 🧪 Does it kill? Read the axes
+
+![](_assets/song_fig3a.png){fig-align="center" width="66.0%"}
+
+---
+
+### 📉 The reveal — the drug does not kill
+
+- Below 8 µM: nothing significant. Late apoptosis **12.7% at 16 µM** in PC9GR, 0.4% in PC9.
+- JC-1 mitochondrial dye: no change. **The dye never left the mitochondria!**
+
+---
+
+### So...Apoptosis is not the main reason.
+
+- Did this experiment fail? 
+
+---
+
+### 🚫 The reading — a negative result is a result
+
+**No.** It killed the cytotoxic hypothesis.
+
+What do the researchers do next?
+
+---
+
+### 🔬 Cell division, CFSE.
+
+- The dye passes to daughter cells, so dividing cells dilute it. 
+- Brighter = the cell stopped dividing.
+
+---
+
+![](_assets/song_fig1d.png){fig-align="center"}
+
+---
+
+### 📈 CFSE — division stops in the resistant line
+
+![](_assets/song_fig1d.png){fig-align="center" width="59.0%"}
+
+- PC9GR: fluorescence rises with dose. PC9: flat.
+
+---
+
+### 📚 Cell cycle, PI staining.
+
+![](_assets/song_fig2b.png){fig-align="center" width="88.3%"}
+
+---
+
+### 📈 The reveal — cells stuck at the G1 gate
+
+- PC9GR at 8 µM: **90.03% in G1** — 28 points above control, p < 0.001.
+- PC9: no change at any dose. The arrest happens in the **resistant line only**.
+
+---
+
+### 🧬 G1 arrest is a phenotype. Mechanism means genes.
+
+- By doing Sequencing, answers: *which genes are moving?*
+
+---
+
+
+### 🌋 The volcano
+
+![](_assets/song_fig4a.png){fig-align="center" width="100.0%"}
+
+![](_assets/deg_table.png){fig-align="center" width="40%"}
+
+---
+
+### 📊 The reveal
+
+- **PC9 vs PC9 + apatinib: 99 DEGs**
+- **PC9GR vs PC9GR + apatinib: 589 DEGs**
+
+The drug moves the resistant line more
+
+
+---
+
+### 🧭 Reading the directions
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](_assets/song_fig5a.png){fig-align="center" width="100%"}
+:::
+
+::: {.column width="50%"}
+![](_assets/song_fig5b.png){fig-align="center" width="100%"}
+:::
+
+::::
+
+---
+
+### 🧭 The directions
+
+- KEGG DNA replication: 10 DEGs, all **down** except **CDKN1C**.
+- CDKN1C encodes **p57**, a cell-cycle brake. Drivers down, brake up.
+
+---
+
+### 🧪 The check the authors knew they owed
+
+- RNA-seq alone is a list.
+- Question: does the protein change, and does the cell behave?
+
+---
+
+### 📈 The reveal — qPCR and Western blot
+
+![](_assets/song_fig7.png){fig-align="center" width="87.3%"}
+
+- qPCR: **CDKN1C up**; CDK2, CCNE2, E2F1, E2F2 down.
+- Western: **p57 up**, CDK2 down, cyclin E2 down, pRb down. p27 flat.
+
+---
+
+### 🧱 The three layers
+
+- **RNA:** 589 DEGs, cell cycle enriched.
+- **Protein:** p57 up, G1 kinases down.
+- **Phenotype:** 90.03% in G1.
+
+Cells stop dividing. p57 rises, the G1 kinases fall. The three layers say the same thing.
+
+---
+
+### 🩸 The VEGF puzzle
+
+- Apatinib's job is to block **VEGFR2**, the receptor on blood-vessel cells that makes new vessels.
+- VEGF signalling works in the tumour's blood vessels but...A cell in a dish has no vessels
+- Only 6 VEGF-pathway genes changed (5 up) — too few to count as enriched.
+
+---
+
+### 🐁 Where does the VEGFR effect live?
+
+- What experiment settles it?
+
+---
+
+-> An animal with blood vessels in it.
+
+---
+
+### 🐁 Xenografting: 12 mice per line
+
+![](_assets/song_fig8ab.png){fig-align="center" width="91.6%"}
+
+
+---
+
+![](_assets/song_fig8c.png){fig-align="center"}
+
+---
+
+
+### 🎨 IHC: Stained for **p-VEGFR2**, the activated receptor
+
+![](_assets/song_fig9a.png){fig-align="center" width="100%"}
+
+---
+
+### 📈 The reveal — p-VEGFR2
+
+- Control tumours: brown. Apatinib tumours: much less brown.
+- p-VEGFR2 reduced in both lines, p < 0.05.
+
+---
+
+### 🎨 CD31 — the vessel marker
+
+![](_assets/song_fig9b.png){fig-align="center" width="100%"}
+
+---
+
+### 📈 The reveal — CD31
+
+- Control sections: many brown vessels. Apatinib sections: far fewer.
+- Microvessel density reduced, p < 0.01.
+- Total VEGFR2 **unchanged** (p > 0.05). The drug switched the receptor off, it did not remove it.
+
+---
+
+### In conclusion...
+
+![](_assets/ladder.png){fig-align="center" width="64%"}
+
+---
+
+## 4. Course vs Real Research, and the Report
+
+::: {.agenda data-section="4"}
+:::
+
+---
+
+### 🧮 One sequencing run, two DEG counts
+
+- Accession **GSE129221** — the same PC9 / PC9GR RNA, sequenced once.
+- DESeq2 on raw counts: **2631** DEGs.
+- limma on log2-FPKM, with an expression filter: **865** DEGs.
+
+---
+
+### 🧭 The reading
+
+- Normalisation.
+- Test.
+- Expression filter.
+- Thresholds.
+- The DEG count is the product of all four. Every one has to be stated.
+
+---
+
+### 🧾 The receipts {.compact}
+
+| the course skill | what it produced in Song | what the paper needed beyond |
+|---|---|---|
+| Counts, normalisation & PCA | counts matrix → 2631 DEGs | STR authentication, 9 markers |
+| DESeq2, volcano & heatmap | 99 and 589 DEGs in the drug contrasts | gefitinib and apatinib IC50 |
+| GO, KEGG, GSEA | 7 KEGG, 10 GO BP: Cell Cycle, DNA replication | CFSE, PI, Annexin V, JC-1 |
+| Beyond the course | the claim ladder | qPCR, Western, xenograft, IHC |
+
+---
+
+### 🧭 Where the pipeline stops
+
+- Counts → QC → normalisation → test → DEG list → figure.
+- The DEG list is a result. The claim is a separate step, and the pipeline does not make it.
+
+---
+
+### 🪜 The claim ladder {.compact}
+
+| rung | Song has a figure | Song left open |
+|---|---|---|
+| Data | PC9 vs PC9GR, GSE129221 | |
+| Statistics | DESeq2, log2FC > 1, q < 0.05 | |
+| DEG list | 2631 DEGs, Fig 4 | |
+| Pathway | 7 KEGG, 10 GO BP, Cell Cycle top | VEGF: 6 genes, pathway not enriched |
+| Mechanism | p57 up, CDK2 / cyclin E2 / pRb down | |
+| Phenotype | 90.03% G1 at 8 µM, xenograft 1065 → 388 mm³ | JC-1: no mitochondrial depolarisation |
+| Target engagement | p-VEGFR2 reduced, CD31 reduced, total VEGFR2 unchanged | drug synergy in vivo |
+
+---
+
+### ⚖️ The same null, two reports
+
+- Apatinib in sensitive PC9: **99** DEGs, no enrichment.
+- *"No enrichment, nothing to report."*
+- *"The drug changed almost nothing in sensitive cells. That is the baseline that makes the 589 DEGs in resistant cells interpretable: apatinib is cytostatic in resistant cells only."*
+
+---
+
+### 📚 Sources
+
+- Song Y-A et al. Apatinib preferentially inhibits PC9 gefitinib-resistant cancer cells by inducing cell cycle arrest and inhibiting VEGFR signaling pathway. *Cancer Cell International* 2019, 19:117. <https://doi.org/10.1186/s12935-019-0836-8>
+- **Extra reading:** Wei N et al. Transcriptome Profiling of Acquired Gefitinib Resistant Lung Cancer Cells Reveals Dramatically Changed Transcription Programs and New Treatment Targets. *Frontiers in Oncology* 2020, 10:1424. <https://doi.org/10.3389/fonc.2020.01424>
+- GEO **GSE129221** — the sequencing run both papers use.
+
+---
+
+## 🚀 What's Next?
+
+**Module III — Single-cell RNA-seq**
+
+The same reading habits, on data where every cell is its own row of counts.
+
+---
+
+## Thank You! {.center style="text-align: center; margin-top: 1.2em;"}
+
+::: {.quote}
+Read the axes.
+Report the nulls.
+Name the next experiment.
+:::
+

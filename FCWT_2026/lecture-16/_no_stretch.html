@@ -1,0 +1,22 @@
+<script>
+// Quarto's revealjs adds the r-stretch class to every figure image and then a
+// js layer rewrites the image's inline height to "the space left on the slide",
+// with object-fit:fill. That squashes tall figures and collapses them to
+// height 0 when the slide is already full. The deck sizes every figure with an
+// explicit width, so strip the class before Reveal's stretch layer runs.
+document.addEventListener("DOMContentLoaded", function () {
+  var strip = function () {
+    document.querySelectorAll("img.r-stretch").forEach(function (i) {
+      i.classList.remove("r-stretch");
+      i.style.height = "";
+    });
+  };
+  strip();
+  new MutationObserver(strip).observe(document.querySelector(".slides"), {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+});
+</script>

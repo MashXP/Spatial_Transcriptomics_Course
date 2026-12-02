@@ -124,6 +124,20 @@
   margin: 0 0 0.35em 0;
 }
 
+/* Figures are written as `![](_assets/x.png){fig-align="center" width="X%"}`.
+   Quarto puts the classes `quarto-figure quarto-figure-center` on the `<img>`
+   itself, and its shipped rule for centering targets
+   `.quarto-figure-center > figure > p`, which needs a `<figure>` parent. The
+   deck's images are direct children of the slide `<section>`, so the shipped
+   rule never fires and every figure renders left-aligned at `text-align: left`
+   with zero margins. Center the image itself: block display plus auto margins.
+   `margin` is a shorthand, so `.reveal img { margin: 12px 0 }` from the reveal
+   theme is overridden here. */
+.reveal .slides img.quarto-figure-center {
+  display: block;
+  margin: 12px auto;
+}
+
 /* Divider slides that hold nothing but an `##` heading: centre the heading
    vertically inside the slide, keep it left aligned. `:has()` matches only
    sections whose single child is the h2, so content slides are untouched. */
